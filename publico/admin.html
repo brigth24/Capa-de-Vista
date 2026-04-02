@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlantic City — Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-diamond">A</div>
+        <div class="logo-text">
+          ATLANTIC CITY
+          <span>Executive</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">Principal</div>
+      <button class="nav-item active" onclick="mostrarSeccion('dashboard')">
+        <span class="nav-icon">🏠</span> Dashboard
+      </button>
+
+      <div class="nav-label">Gestión</div>
+      <button class="nav-item" onclick="mostrarSeccion('clientes')">
+        <span class="nav-icon">👥</span> Clientes
+      </button>
+      <button class="nav-item" onclick="mostrarSeccion('incidencias')">
+        <span class="nav-icon">📋</span> Incidencias
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="cerrarSesion()">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Admin123</div>
+          <div class="user-role">Administrador</div>
+        </div>
+        <span style="color:var(--muted); font-size:12px;">⏻</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Buscar clientes, incidencias...">
+      </div>
+      <div class="topbar-right">
+        <div class="icon-btn">⚙️</div>
+        <div class="icon-btn">🔔</div>
+        <div class="topbar-sep"></div>
+        <div class="topbar-user">
+    </header>
+
+    <div class="page" id="sec-dashboard">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom: 28px;">
+        <div class="page-title" style="margin-bottom:0;">
+          <h1>Dashboard General</h1>
+          <p>Bienvenido, Admin123 · Reporte actualizado: <span id="fecha-dashboard"></span></p>
+        </div>
+        <button class="btn-primary" onclick="descargarReporteTxt()">📄 Descargar Reporte (TXT)</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card c-amber">
+          <div class="kpi-header">
+            <span class="kpi-label">Clientes Activos</span>
+            <div class="kpi-icon amber">👥</div>
+          </div>
+          <div class="kpi-value" id="kpi-activos">0</div>
+          <div class="kpi-sub">Total en base de datos</div>
+        </div>
+        <div class="kpi-card c-blue">
+          <div class="kpi-header">
+            <span class="kpi-label">Visitas Hoy</span>
+            <div class="kpi-icon blue">⏱️</div>
+          </div>
+          <div class="kpi-value" id="kpi-visitas">0</div>
+          <div class="kpi-sub">Registradas hoy</div>
+        </div>
+        <div class="kpi-card c-green">
+          <div class="kpi-header">
+            <span class="kpi-label">Promos Usadas</span>
+            <div class="kpi-icon green">🎁</div>
+          </div>
+          <div class="kpi-value" id="kpi-promos">4</div>
+          <div class="kpi-sub">Esta semana</div>
+        </div>
+        <div class="kpi-card c-red">
+          <div class="kpi-header">
+            <span class="kpi-label">Incidencias</span>
+            <div class="kpi-icon red">📣</div>
+          </div>
+          <div class="kpi-value" id="kpi-incidencias">0</div>
+          <div class="kpi-sub">Pendientes</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <div class="card-title">Incidencias por Tipo</div>
+          <div class="card-sub">Distribución de quejas registradas</div>
+          <div class="chart-wrap"><canvas id="chartQuejas"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="card-title">Rango Etario</div>
+          <div class="card-sub">Distribución de clientes por edad</div>
+          <div class="chart-wrap"><canvas id="chartEdad"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Marketing Directo</div>
+      </div>
+      <div class="chart-card" style="margin-bottom: 24px;">
+        <div class="card-sub">Envía campañas personalizadas a tus clientes</div>
+        <div class="promo-list" id="contenedorPromociones">
+          <div class="promo-row">
+            <div><div class="promo-name">💸 Bono Bienvenido 100%</div><div class="promo-type">Descuento directo</div></div>
+            <button class="btn-send" onclick="abrirModalMarketing('Bono del 10%')">Enviar campaña</button>
+          </div>
+          <div class="promo-row">
+            <div><div class="promo-name">🎰 Descuento del 10%</div><div class="promo-type">Giros gratuitos</div></div>
+            <button class="btn-send" onclick="abrirModalMarketing('Free Spins')">Enviar campaña</button>
+          </div>
+          <div class="promo-row">
+            <div><div class="promo-name">🎟️ Free Spins</div><div class="promo-type">Acceso exclusivo</div></div>
+            <button class="btn-send" onclick="abrirModalMarketing('VIP Ticket')">Enviar campaña</button>
+          </div>
+          <div class="promo-row">
+            <div><div class="promo-name">🎟️ Free ticket</div><div class="promo-type">Acceso exclusivo</div></div>
+            <button class="btn-send" onclick="abrirModalMarketing('VIP Ticket')">Enviar campaña</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="sec-clientes" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:28px;">
+        <div>
+          <h1 style="font-family:'Syne',sans-serif; font-size:26px; font-weight:700;">Base de Clientes</h1>
+          <p style="color:var(--muted); font-size:13px; margin-top:4px;"><span id="contador">0</span> clientes registrados</p>
+        </div>
+      </div>
+      <div class="section-header">
+        <div class="section-title">Todos los Clientes</div>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nombre</th><th>DNI</th><th>Email</th><th>Edad</th><th>Segmento</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="page" id="sec-incidencias" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:28px;">
+        <div>
+          <h1 style="font-family:'Syne',sans-serif; font-size:26px; font-weight:700;">Buzón de Incidencias</h1>
+          <p style="color:var(--muted); font-size:13px; margin-top:4px;">Gestiona quejas y reportes de clientes</p>
+        </div>
+        <span class="badge-count" id="contadorQuejas">0 Incidencias</span>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Remitente</th><th>Categoría</th><th>Detalle</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="tablaQuejasBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalEditar" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-title">✏️ Editar Perfil de Cliente</div>
+      <label class="form-label">Nombre Completo</label>
+      <input type="text" id="editNombre" class="form-input">
+      <label class="form-label">Segmento</label>
+      <select id="editSegmento" class="form-input">
+        <option value="estandar">👤 ESTÁNDAR</option>
+        <option value="vip">👑 VIP</option>
+      </select>
+      <label class="form-label">Edad</label>
+      <input type="number" id="editEdad" class="form-input">
+      <label class="form-label">Email</label>
+      <input type="email" id="editEmail" class="form-input">
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="guardarEdicion()">Guardar Cambios</button>
+        <button class="btn-ghost" onclick="cerrarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalMarketing" class="modal-overlay">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div class="modal-title" id="mktPromoTitulo" style="margin-bottom:0;">Enviar Campaña</div>
+        <button onclick="cerrarModalMarketing()" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Selecciona los destinatarios de esta campaña:</p>
+      <input type="text" class="form-input" id="mktSearch" placeholder="🔍 Buscar por nombre o DNI..." onkeyup="filtrarMkt()">
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="btn-send" onclick="toggleTodosMkt(true)">✓ Todos</button>
+        <button class="btn-ghost" onclick="toggleTodosMkt(false)">Desmarcar</button>
+      </div>
+      <div class="client-list" id="mktListaClientes"></div>
+      <button class="btn-primary" style="width:100%; padding:13px;" onclick="confirmarEnvioMkt()">🚀 ENVIAR CAMPAÑA AHORA</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let miGraficoQuejas = null;
+    let miGraficoEdad = null;
+    let promoActual = "";
+
+    document.getElementById('fecha-dashboard').textContent = new Date().toLocaleDateString('es-PE', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (sessionStorage.getItem("adminLogged") !== "true") {
+        window.location.href = "login.html"; return;
+      }
+      await renderTabla?.();
+      await renderQuejas?.();
+      actualizarGraficos();
+    });
+
+    function mostrarSeccion(id) {
+      ['dashboard','clientes','incidencias'].forEach(s => {
+        document.getElementById('sec-'+s).style.display = s === id ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim().toLowerCase().includes(id === 'dashboard' ? 'dashboard' : id));
+      });
+    }
+
+    async function actualizarGraficos() {
+      try {
+        const [resC, resQ] = await Promise.all([
+          fetch("http://localhost:3000/api/clientes"),
+          fetch("http://localhost:3000/api/quejas")
+        ]);
+        const clientes = await resC.json();
+        const quejas = await resQ.json();
+
+        document.getElementById("kpi-activos").textContent = clientes.length;
+        document.getElementById("kpi-incidencias").textContent = quejas.length;
+
+        // Chart Quejas 
+        const tipos = ["Servicio","Atención","Técnico","Pagos","Promociones","Otro"];
+        const conteo = tipos.map(t => quejas.filter(q => q.tipo === t).length);
+        const total = conteo.reduce((a,b) => a+b, 0);
+        const ctxQ = document.getElementById('chartQuejas').getContext('2d');
+        if (miGraficoQuejas) miGraficoQuejas.destroy();
+        miGraficoQuejas = new Chart(ctxQ, {
+          type: 'doughnut',
+          data: {
+            labels: total === 0 ? ["Sin incidencias"] : tipos,
+            datasets: [{ data: total === 0 ? [1] : conteo, backgroundColor: total === 0 ? ['#222'] : ['#e4b82d','#3b82f6','#8b5cf6','#ef4444','#14b8a6','#666'], borderWidth: 0, hoverOffset: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: total > 0, position: 'right', labels: { color: '#888', font: { size: 11 }, boxWidth: 10 } } } }
+        });
+
+        // Chart Edad 
+        const rangos = ["18-25","26-40","41-60","60+"];
+        const edades = [0,0,0,0];
+        clientes.forEach(c => { const e = parseInt(c.edad); if (e<=25) edades[0]++; else if (e<=40) edades[1]++; else if (e<=60) edades[2]++; else edades[3]++; });
+        const ctxE = document.getElementById('chartEdad').getContext('2d');
+        if (miGraficoEdad) miGraficoEdad.destroy();
+        miGraficoEdad = new Chart(ctxE, {
+          type: 'bar',
+          data: { labels: rangos, datasets: [{ data: edades, backgroundColor: ['rgba(228, 184, 45, 0.8)','rgba(59,130,246,0.8)','rgba(139,92,246,0.8)','rgba(34, 197, 94, 0.8)'], borderRadius: 6, borderSkipped: false }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#666', font: { size: 11 } } }, x: { grid: { display: false }, ticks: { color: '#666', font: { size: 11 } } } } }
+        });
+
+      } catch(e) { console.warn("API no disponible:", e.message); }
+    }
+
+    async function abrirModalMarketing(promo) {
+      promoActual = promo;
+      document.getElementById("mktPromoTitulo").textContent = "📣 Enviar: " + promo;
+      try {
+        const res = await fetch("http://localhost:3000/api/clientes");
+        const clientes = await res.json();
+        const lista = document.getElementById("mktListaClientes");
+        lista.innerHTML = clientes.length === 0
+          ? "<p style='color:var(--muted);text-align:center;padding:24px;font-size:14px;'>No hay clientes registrados.</p>"
+          : clientes.map(c => `
+            <div class="client-item" data-search="${c.nombre.toLowerCase()} ${c.dni}">
+              <input type="checkbox" class="mkt-checkbox" value="${c.correo}">
+              <div><div class="client-item-name">${c.nombre}</div><div class="client-item-sub">${c.dni} · ${c.segmento==='vip'?'👑 VIP':'👤 Estándar'}</div></div>
+            </div>`).join('');
+        document.getElementById("modalMarketing").style.display = "flex";
+      } catch { alert("Error al cargar clientes."); }
+    }
+
+    function filtrarMkt() {
+      const q = document.getElementById("mktSearch").value.toLowerCase();
+      document.querySelectorAll(".client-item").forEach(i => i.style.display = i.dataset.search.includes(q) ? "flex" : "none");
+    }
+    function toggleTodosMkt(v) { document.querySelectorAll(".mkt-checkbox").forEach(c => c.checked = v); }
+    function cerrarModalMarketing() { document.getElementById("modalMarketing").style.display = "none"; }
+    function confirmarEnvioMkt() {
+      const n = document.querySelectorAll(".mkt-checkbox:checked").length;
+      if (!n) return alert("Selecciona al menos un cliente.");
+      alert(`🚀 Campaña "${promoActual}" enviada a ${n} clientes.`);
+      cerrarModalMarketing();
+    }
+
+    function cerrarModal() { document.getElementById("modalEditar").style.display = "none"; }
+    function cerrarSesion() { sessionStorage.clear(); window.location.href = "login.html"; }
+
+    // --- FUNCIÓN PARA DESCARGAR REPORTE EN TXT ---
+    async function descargarReporteTxt() {
+      try {
+        const [resC, resQ] = await Promise.all([
+          fetch("http://localhost:3000/api/clientes"),
+          fetch("http://localhost:3000/api/quejas")
+        ]);
+        const clientes = await resC.json();
+        const quejas = await resQ.json();
+
+        let contenido = "====================================================\n";
+        contenido += "        REPORTE EJECUTIVO - ATLANTIC CITY        \n";
+        contenido += "====================================================\n";
+        contenido += `Fecha de emisión: ${new Date().toLocaleString('es-PE')}\n\n`;
+
+        contenido += "--- RESUMEN DE CLIENTES ---\n";
+        contenido += `Total de jugadores registrados: ${clientes.length}\n\n`;
+        clientes.forEach(c => {
+          contenido += `[ID: ${c.id}] DNI: ${c.dni} | Nombre: ${c.nombre}\n`;
+          contenido += `      Edad: ${c.edad} | Seg: ${c.segmento ? c.segmento.toUpperCase() : 'ESTÁNDAR'} | Correo: ${c.correo}\n`;
+          contenido += `----------------------------------------------------\n`;
+        });
+
+        contenido += "\n\n--- BUZÓN DE INCIDENCIAS ---\n";
+        contenido += `Total de tickets: ${quejas.length}\n\n`;
+        quejas.forEach(q => {
+          const fechaObj = new Date(q.fecha);
+          const fechaStr = isNaN(fechaObj) ? 'Fecha no disponible' : fechaObj.toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' });
+          
+          contenido += `[FECHA: ${fechaStr}] Cliente: ${q.nombre}\n`;
+          contenido += `Categoría: ${q.tipo.toUpperCase()}\n`;
+          contenido += `Detalle: ${q.descripcion}\n`;
+          contenido += `----------------------------------------------------\n`;
+        });
+
+        contenido += "\n====================================================\n";
+        contenido += "Fin del reporte.\n";
+
+        const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(blob);
+        
+        const fechaHoy = new Date().toISOString().split('T')[0];
+        enlace.download = `Reporte_AtlanticCity_${fechaHoy}.txt`;
+        
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+
+      } catch (error) {
+        console.error(error);
+        alert("Hubo un error al conectar con la base de datos para generar el reporte.");
+      }
+    }
+  </script>
+</body>
+</html>

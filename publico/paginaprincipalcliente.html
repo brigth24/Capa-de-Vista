@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlantic City — Casino Online</title>
+  <link rel="stylesheet" href="paginaprincipal.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <button class="logo-btn" onclick="window.location.href='paginaprincipalcliente.html'">
+        <h2>Atlantic City</h2>
+      </button>
+    </div>
+    <div class="nav-links">
+      <a href="#live">En Vivo</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#promociones">Promociones</a>
+    </div>
+    <div class="nav-btns">
+      <div class="user-menu" id="userMenu">
+        <button class="user-trigger" id="userTrigger">
+          <span class="user-avatar">♠</span>
+          <span id="userDisplayName">Usuario</span>
+          <span class="arrow">▼</span>
+        </button>
+        <div class="user-dropdown">
+          <div class="dropdown-info">
+            <span>Conectado como</span>
+            <strong id="userFullName">—</strong>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="irAQuejas()">
+            <span class="dropdown-icon">✉</span> Dejar queja
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="cerrarSesionCliente()">
+            <span class="dropdown-icon">⎋</span> Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+<section class="casino-hero" style="display: flex; justify-content: center; align-items: center; text-align: center;">
+  <div class="hero-bg"></div>
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="multimedia/video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="casino-hero-content" style="display: flex; flex-direction: column; align-items: center; max-width: 800px; padding: 0 20px;">
+    <p class="hero-subtitle">Bienvenido de vuelta,</p>
+    <h1 id="welcomeMsg">Jugador</h1>
+    <p class="hero-desc" style="max-width: 600px;">Tu suerte comienza aquí. Elige tu juego y apuesta con estilo.</p>
+    <div class="hero-ctas" style="justify-content: center; margin-top: 20px;">
+      <a href="#live" class="btn-hero filled">🎲 Jugar en vivo</a>
+      <a href="#juegos"class="btn-hero">Ver juegos ↓</a>
+      <a href="#promociones" class="btn-hero">Ver Promociones ↓</a>
+    </div>
+  </div>
+</section>
+
+  <section class="live-section" id="live">
+    <div class="games-container">
+      <div class="section-header reveal">
+        <div class="live-label"><span class="live-dot"></span> Transmisión en vivo</div>
+        <h2 class="section-title">Mesas en Vivo Ahora</h2>
+        <p class="section-sub">Crupiers reales — transmisión 24 / 7</p>
+      </div>
+      <div class="live-grid">
+
+        <div class="live-card reveal" onclick="abrirJuego('Ruleta En Vivo','🎡')">
+          <div class="live-thumb">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=600&q=80" alt="Ruleta en vivo">
+            <div class="badge-live"><span class="live-dot"></span> En vivo</div>
+            <div class="badge-players">● 14 jugando</div>
+            <div class="dealer-strip">Crupier: <strong>Valentina R.</strong></div>
+          </div>
+          <div class="live-body">
+            <h3 class="live-title">Ruleta Europea</h3>
+            <p class="live-desc">Apuesta al número, color o docena. La rueda no para jamás.</p>
+            <div class="live-footer">
+              <div class="live-min">Mín: <strong>S/ 10</strong></div>
+              <button class="btn-join">Unirme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-card reveal" onclick="abrirJuego('Blackjack En Vivo','🃏')">
+          <div class="live-thumb">
+            <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=600&q=80" alt="Blackjack en vivo">
+            <div class="badge-live"><span class="live-dot"></span> En vivo</div>
+            <div class="badge-players">● 8 jugando</div>
+            <div class="dealer-strip">Crupier: <strong>Carlos M.</strong></div>
+          </div>
+          <div class="live-body">
+            <h3 class="live-title">Blackjack VIP</h3>
+            <p class="live-desc">Mesa privada de alto límite. Llega al 21 antes que el crupier.</p>
+            <div class="live-footer">
+              <div class="live-min">Mín: <strong>S/ 50</strong></div>
+              <button class="btn-join">Unirme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-card reveal" onclick="abrirJuego('Baccarat En Vivo','🎴')">
+          <div class="live-thumb">
+            <img src="https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600&q=80" alt="Baccarat en vivo">
+            <div class="badge-live"><span class="live-dot"></span> En vivo</div>
+            <div class="badge-players">● 6 jugando</div>
+            <div class="dealer-strip">Crupier: <strong>Sofía A.</strong></div>
+          </div>
+          <div class="live-body">
+            <h3 class="live-title">Baccarat Premium</h3>
+            <p class="live-desc">Jugador, Banca o Empate. El favorito de Montecarlo.</p>
+            <div class="live-footer">
+              <div class="live-min">Mín: <strong>S/ 30</strong></div>
+              <button class="btn-join">Unirme</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="games-section" id="juegos">
+    <div class="games-container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Nuestros Juegos</h2>
+        <p class="section-sub">Selecciona una mesa y comienza a jugar</p>
+      </div>
+      <div class="games-grid">
+
+        <div class="game-card reveal" onclick="abrirJuego('Ruleta','🎡')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=500&q=80" alt="Ruleta">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">En vivo</div>
+            <div class="game-icon">🎡</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Ruleta</h3>
+            <p class="game-desc">Apuesta al número, color o sección que elijas. La bola decide tu destino.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 10</strong></span><span class="game-players">● 4 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Blackjack','🃏')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1511193311914-0346f16efe90?w=500&q=80" alt="Blackjack">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-hot">Popular</div>
+            <div class="game-icon">🃏</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Blackjack</h3>
+            <p class="game-desc">Llega al 21 antes que el crupier sin pasarte. Estrategia y sangre fría.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 20</strong></span><span class="game-players">● 7 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Tragamonedas','🎰')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=500&q=80" alt="Tragamonedas">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-new">Nuevo</div>
+            <div class="game-icon">🎰</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Tragamonedas</h3>
+            <p class="game-desc">Gira los rodillos y espera que los símbolos se alineen a tu favor.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 5</strong></span><span class="game-players">● 12 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Poker Texas Holdem','♠')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1564504004978-03e5dc26bd14?w=500&q=80" alt="Poker">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">Mesa VIP</div>
+            <div class="game-icon">♠</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Póker Texas</h3>
+            <p class="game-desc">La mejor mano gana. Blufea, sube las apuestas y domina la mesa.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 50</strong></span><span class="game-players">● 3 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Baccarat','🎴')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=500&q=80" alt="Baccarat">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">Clásico</div>
+            <div class="game-icon">🎴</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Baccarat</h3>
+            <p class="game-desc">Apuesta al Jugador, a la Banca o al Empate. Simple, elegante y emocionante.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 30</strong></span><span class="game-players">● 2 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Craps - Dados','🎲')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1629906991011-89b50f0f2d3a?w=500&q=80" alt="Craps">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-hot">Caliente</div>
+            <div class="game-icon">🎲</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Craps — Dados</h3>
+            <p class="game-desc">Lanza los dados y apuesta a los resultados. Alto riesgo, alta recompensa.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 15</strong></span><span class="game-players">● 5 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Ruleta Americana','🎡')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80" alt="Ruleta Americana">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">Americana</div>
+            <div class="game-icon">🎡</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Ruleta Americana</h3>
+            <p class="game-desc">Con doble cero. Mayor emoción y más opciones de apuesta en cada giro.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 10</strong></span><span class="game-players">● 11 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Dragon Tiger','🐉')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=500&q=80" alt="Dragon Tiger">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-hot">Tendencia</div>
+            <div class="game-icon">🐉</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Dragon Tiger</h3>
+            <p class="game-desc">La carta más alta gana. Rapidísimo — nueva ronda cada 25 segundos.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 10</strong></span><span class="game-players">● 20 jugando</span></div>
+            <button class="btn-game">Jugar ahora</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modalJuego">
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:60px;margin-bottom:16px;" id="modalIcon">🎰</div>
+      <h3 style="color:var(--gold);font-size:22px;margin-bottom:10px;" id="modalJuegoNombre">Juego</h3>
+      <p style="color:var(--text-muted);font-size:14px;margin-bottom:24px;">
+        Esta mesa está siendo preparada para ti.<br>
+        Muy pronto podrás jugar en línea.
+      </p>
+      <button class="btn-primary" style="padding:11px 30px;" onclick="cerrarModal('modalJuego')">Entendido</button>
+    </div>
+  </div>
+  <section id="promociones" class="promo-section">
+    <div class="games-container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Promociones</h2>
+        <p class="section-sub">Atlantic premia tu preferencia</p>
+      </div>
+      <div class="games-grid">
+
+        <div class="game-card reveal" onclick="abrirJuego('Bono Bienvenida 100%','🎁')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=500&q=80" alt="Bono">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-new">Destacado</div>
+            <div class="game-icon">🎁</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Bono Bienvenida 100%</h3>
+            <p class="game-desc">Tu primer depósito duplicado. Hasta S/500 de bono para empezar con todo.</p>
+            <div class="game-meta"><span>Depósito mín: <strong>S/ 50</strong></span></div>
+            <button class="btn-game">¡Reclamar bono!</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Descuento del 10%','💸')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=500&q=80" alt="Descuento">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">En vivo</div>
+            <div class="game-icon">💸</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Descuento del 10%</h3>
+            <p class="game-desc">Válido solo en los siguientes juegos.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 10</strong></span><span class="game-players" style="color:var(--red-light);">Expira en 24h</span></div>
+            <button class="btn-game">¡Obtenerlo ya!</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Free Spins','🎰')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=500&q=80" alt="Free Spins">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge">En vivo</div>
+            <div class="game-icon">🎰</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Free Spins</h3>
+            <p class="game-desc">Obtén 20 tiros gratis en los siguientes juegos.</p>
+            <div class="game-meta"><span>Por recarga mín de: <strong>S/ 50</strong></span></div>
+            <button class="btn-game">¡Reclamar ahora!</button>
+          </div>
+        </div>
+
+        <div class="game-card reveal" onclick="abrirJuego('Free ticket','🎟️')">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1549572237-f814a57e2c42?w=500&q=80" alt="Free ticket">
+            <div class="card-img-overlay"></div>
+            <div class="game-badge badge-new">Nuevo</div>
+            <div class="game-icon">🎟️</div>
+          </div>
+          <div class="game-body">
+            <h3 class="game-name">Free Ticket</h3>
+            <p class="game-desc">Por una ganancia mayor a S/100 obtén un ticket gratis con 50% del monto ganado.</p>
+            <div class="game-meta"><span>Apuesta mín: <strong>S/ 5</strong></span></div>
+            <button class="btn-game">Reclamar</button>
+          </div>
+        </div>
+
+
+  </section>
+
+  <footer class="footer">
+    <p style="color:var(--text-muted);font-size:12px;margin-bottom:4px;">Juega con responsabilidad. Solo mayores de 18 años.</p>
+    <p>© 2026 Atlantic City — Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const iconosPorJuego = {
+      "Ruleta":"🎡","Ruleta En Vivo":"🎡","Ruleta Americana":"🎡",
+      "Blackjack":"🃏","Blackjack En Vivo":"🃏","Video Poker":"🃏",
+      "Tragamonedas":"🎰","Free Spins":"🎰",
+      "Poker Texas Holdem":"♠","Caribbean Stud":"♠",
+      "Baccarat":"🎴","Baccarat En Vivo":"🎴",
+      "Craps - Dados":"🎲","Sic Bo":"🎲",
+      "Dragon Tiger":"🐉","Keno":"🔢",
+      "Descuento del 10%":"💸","Cashback Semanal":"💰",
+      "Free ticket":"🎟️","Free Ticket":"🎟️",
+      "Bono Bienvenida 100%":"🎁","Torneo VIP":"🏆",
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const data = sessionStorage.getItem("clienteLogged");
+      if (!data) { window.location.href = "login.html"; return; }
+
+      const c = JSON.parse(data);
+      const firstName = c.nombre.split(" ")[0];
+
+      document.getElementById("userDisplayName").textContent = firstName;
+      document.getElementById("userFullName").textContent    = c.nombre;
+      document.getElementById("welcomeMsg").textContent      = firstName;
+
+      document.getElementById("userTrigger").addEventListener("click", function (e) {
+        e.stopPropagation();
+        document.getElementById("userMenu").classList.toggle("open");
+      });
+      document.addEventListener("click", function () {
+        document.getElementById("userMenu").classList.remove("open");
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), 80 * (entry.target.dataset.i || 0));
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.dataset.i = i % 6;
+        observer.observe(el);
+      });
+    });
+
+    function cerrarSesionCliente() {
+      sessionStorage.removeItem("clienteLogged");
+      window.location.href = "index.html";
+    }
+
+    function abrirJuego(nombre, icono) {
+      document.getElementById("modalJuegoNombre").textContent = nombre;
+      document.getElementById("modalIcon").textContent = iconosPorJuego[nombre] || icono || "🎰";
+      document.getElementById("modalJuego").classList.add("active");
+    }
+
+    function cerrarModal(id) {
+      document.getElementById(id).classList.remove("active");
+    }
+
+    document.querySelectorAll(".modal-overlay").forEach(function(overlay) {
+      overlay.addEventListener("click", function(e) {
+        if (e.target === overlay) cerrarModal(overlay.id);
+      });
+    });
+
+    function irAQuejas() {
+      window.location.href = 'queja.html';
+    }
+  </script>
+</body>
+</html>

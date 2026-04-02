@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlantic City — Quejas</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black-deep: #0c0c0c;
+      --black-soft: #151515;
+      --gold: #d4af37;
+      --gold-soft: #e6c25a;
+      --text-light: #f5f5f5;
+      --text-muted: #b3b3b3;
+      --error: #e05555;
+    }
+
+    /* SOLUCIÓN AL SCROLL HORIZONTAL */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--black-deep);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden; /* ESTO ASEGURA QUE NO HAYA SCROLL ABAJO */
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: var(--black-soft);
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.1);
+    }
+
+    h2 { 
+      text-align: center; 
+      color: var(--gold); 
+      margin-bottom: 20px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+    }
+
+    label { 
+      display: block; 
+      margin-top: 12px; 
+      font-size: 13px; 
+      color: var(--text-muted); 
+      font-weight: 500; 
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #111;
+      color: var(--text-light);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    input[readonly] {
+      background: #1a1a1a; 
+      color: var(--gold); 
+      border-color: #444; 
+      cursor: not-allowed; 
+    }
+
+    input:focus, textarea:focus, select:focus { 
+      border-color: var(--gold); 
+      outline: none; 
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.3); 
+    }
+
+    textarea { 
+      height: 90px; 
+      resize: none; 
+    }
+
+    .btn { 
+      width: 100%; 
+      padding: 11px; 
+      margin-top: 15px; 
+      border: none; 
+      border-radius: 6px; 
+      font-weight: 600; 
+      cursor: pointer; 
+      transition: 0.3s; 
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-enviar { background: var(--gold); color: black; }
+    .btn-enviar:hover { background: var(--gold-soft); }
+    .btn-enviar:disabled { background: #444; cursor: not-allowed; color: #888; }
+    
+    .btn-volver { background: #222; color: var(--text-muted); }
+    .btn-volver:hover { background: #333; }
+
+    .mensaje { 
+      margin-top: 15px;
+      text-align: center; 
+      font-size: 14px; 
+      display: none; 
+      padding: 10px; 
+      border-radius: 6px; 
+    }
+    .mensaje-ok { color: #4caf50; background: rgba(76, 175, 80, 0.1); border: 1px solid #4caf50; }
+    .mensaje-error { color: var(--error); background: rgba(224, 85, 85, 0.1); border: 1px solid var(--error); }
+
+    .footer { 
+      width: 100%; 
+      background: var(--black-soft); 
+      text-align: center; 
+      padding: 15px; 
+      border-top: 1px solid rgba(212, 175, 55, 0.2); 
+    }
+  </style>
+</head>
+<body>
+
+<main class="main-container">
+  <section class="form-container">
+    <h2>📩 Enviar Queja</h2>
+    <form id="formQueja">
+      <label for="nombre">Nombre del Cliente</label>
+      <input type="text" id="nombre" readonly>
+
+      <label for="tipo">Tipo de queja <span style="color:var(--gold)">*</span></label>
+      <select id="tipo" required>
+        <option value="">Selecciona...</option>
+        <option value="Servicio">Servicio</option>
+        <option value="Atención">Atención</option>
+        <option value="Técnico">Problema técnico</option>
+        <option value="Pagos">Pagos</option>
+        <option value="Promociones">Promociones</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="descripcion">Descripción <span style="color:var(--gold)">*</span></label>
+      <textarea id="descripcion" required placeholder="Detalla tu inconveniente..."></textarea>
+
+      <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top: 15px;">
+        <input type="checkbox" required style="width:auto; margin:0;"> 
+        <span style="font-size:11px; color: var(--text-muted);">Confirmo que la información es verídica</span>
+      </label>
+
+      <button class="btn btn-enviar" type="submit" id="btnSubmit">Enviar Queja</button>
+      <button class="btn btn-volver" type="button" onclick="volver()">⬅ Volver al Inicio</button>
+    </form>
+
+    <div class="mensaje" id="feedbackMsg"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p style="color:var(--text-muted);font-size:11px;margin-bottom:4px;">Juega con responsabilidad. Solo mayores de 18 años.</p>
+  <p style="font-size:12px; margin:0;">© 2026 Atlantic City — Todos los derechos reservados</p>
+</footer>
+
+<script>
+  const API_URL = "http://localhost:3000/api/quejas";
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const data = sessionStorage.getItem("clienteLogged");
+    
+    if (!data) {
+      alert("Debes iniciar sesión para dejar una queja.");
+      window.location.href = "login.html";
+      return;
+    }
+
+    const cliente = JSON.parse(data);
+    document.getElementById("nombre").value = cliente.nombre;
+  });
+
+  document.getElementById("formQueja").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const btnSubmit = document.getElementById("btnSubmit");
+    const feedback = document.getElementById("feedbackMsg");
+    
+    const payload = {
+      nombre: document.getElementById("nombre").value,
+      tipo: document.getElementById("tipo").value,
+      descripcion: document.getElementById("descripcion").value.trim()
+    };
+
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = "Enviando...";
+    feedback.style.display = "none";
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        mostrarFeedback("✅ Queja registrada en el sistema.", "ok");
+        document.getElementById("formQueja").reset();
+        const cliente = JSON.parse(sessionStorage.getItem("clienteLogged"));
+        document.getElementById("nombre").value = cliente.nombre;
+      } else {
+        throw new Error("Error en el servidor");
+      }
+    } catch (error) {
+      console.error(error);
+      mostrarFeedback("❌ Error de conexión con el servidor.", "error");
+    } finally {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = "Enviar Queja";
+    }
+  });
+
+  function mostrarFeedback(texto, tipo) {
+    const feedback = document.getElementById("feedbackMsg");
+    feedback.textContent = texto;
+    feedback.className = `mensaje ${tipo === 'ok' ? 'mensaje-ok' : 'mensaje-error'}`;
+    feedback.style.display = "block";
+
+    if(tipo === 'ok') {
+      setTimeout(() => { feedback.style.display = "none"; }, 4000);
+    }
+  }
+
+  function volver() {
+    window.location.href = "paginaprincipalcliente.html";
+  }
+</script>
+
+</body>
+</html>
